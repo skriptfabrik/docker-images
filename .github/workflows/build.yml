@@ -51,12 +51,20 @@ jobs:
             echo "::group::No build matrix generated"
             echo "::endgroup::"
           else
-            # Each context defines its images in docker/<context>/metadata.json.
-            build_matrix_json=$(for context in $docker_contexts; do
-              if [ -f "docker/$context/metadata.json" ]; then
-                jq -c --arg context "$context" '.images | map(. + {context: $context})' "docker/$context/metadata.json"
+            # Each context defines its images in docker/<context>/metadata.json. A changed context
+            # without that file fails the job, so it is never skipped silently.
+            metadata_files=()
+            for context in $docker_contexts; do
+              metadata_file="docker/$context/metadata.json"
+              if [ ! -f "$metadata_file" ]; then
+                echo "::error file=$metadata_file::$metadata_file is missing"
+                exit 1
               fi
-            done | jq -c -s 'add // []')
+              metadata_files+=("$metadata_file")
+            done
+            build_matrix_json=$(jq -c -n '
+              [inputs | (input_filename | split("/")[1]) as $context | .images[] + {context: $context}]
+            ' "${metadata_files[@]}")
             echo "::group::Changed Docker contexts:"
             echo "$docker_contexts"
             echo "::endgroup::"
