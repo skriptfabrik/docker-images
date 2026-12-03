@@ -90,7 +90,7 @@ jobs:
             echo "::endgroup::"
           fi
           # We only want to build images for contexts that have changed.
-          docker_contexts=$(echo "$changed_files" | grep -Eo '^contexts/[^/]+' | sed 's|^contexts/||' | sort -u || true)
+          docker_contexts=$(echo "$changed_files" | grep -Eo '^docker/[^/]+' | sed 's|^docker/||' | sort -u || true)
           if [ -z "$docker_contexts" ]; then
             build_matrix_json='[]'
             echo "::group::No changes in Docker contexts detected"
@@ -133,7 +133,7 @@ jobs:
 
       - name: Extract version
         id: extract_version
-        run: echo "version=$(grep -m 1 'FROM ${{ matrix.base }}' 'contexts/${{ matrix.context }}/${{ matrix.file }}' | cut -d':' -f2- | sed 's/^v//')" >> $GITHUB_OUTPUT
+        run: echo "version=$(grep -m 1 'FROM ${{ matrix.base }}' 'docker/${{ matrix.context }}/${{ matrix.file }}' | cut -d':' -f2- | sed 's/^v//')" >> $GITHUB_OUTPUT
 
       - name: Set build arguments
         id: build_args
@@ -147,7 +147,7 @@ jobs:
         uses: skriptfabrik/github-actions/build-docker-image@main
         with:
           build-args: ${{ steps.build_args.outputs.args }}
-          context: contexts/${{ matrix.context }}
+          context: docker/${{ matrix.context }}
           file: ${{ matrix.file }}
           name: ${{ matrix.name }}
           push: false

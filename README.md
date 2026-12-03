@@ -9,27 +9,27 @@
 This is a mono repository with many different customized Docker images.
 Please take a closer look at the detailed instructions for the individual image:
 
-- [Arcane](contexts/arcane/README.md)
-- [Docker Ubuntu Ansible](contexts/docker-ubuntu-ansible/README.md)
-- [Hoppscotch](contexts/hoppscotch/README.md)
-- [Infisical](contexts/infisical/README.md)
-- [Kaneo](contexts/kaneo/README.md)
-- [MCP Auth Proxy](contexts/mcp-auth-proxy/README.md)
-- [MCP Grafana](contexts/mcp-grafana/README.md)
-- [n8n](contexts/n8n/README.md)
-- [n8n-runners](contexts/n8n-runners/README.md)
-- [n8n Sandbox Service](contexts/n8n-sandbox-service/README.md)
-- [Nagios](contexts/nagios/README.md)
-- [Open WebUI](contexts/open-webui/README.md)
-- [Outline](contexts/outline/README.md)
-- [Plane](contexts/plane/README.md)
-- [Pocket ID](contexts/pocket-id/README.md)
-- [RabbitMQ](contexts/rabbitmq/README.md)
-- [Renovate CE](contexts/renovate-ce/README.md)
-- [SearXNG](contexts/searxng/README.md)
-- [Semaphore](contexts/semaphore/README.md)
-- [Semaphore MCP](contexts/semaphore-mcp/README.md)
-- [Traefik](contexts/traefik/README.md)
+- [Arcane](docker/arcane/README.md)
+- [Docker Ubuntu Ansible](docker/docker-ubuntu-ansible/README.md)
+- [Hoppscotch](docker/hoppscotch/README.md)
+- [Infisical](docker/infisical/README.md)
+- [Kaneo](docker/kaneo/README.md)
+- [MCP Auth Proxy](docker/mcp-auth-proxy/README.md)
+- [MCP Grafana](docker/mcp-grafana/README.md)
+- [n8n](docker/n8n/README.md)
+- [n8n-runners](docker/n8n-runners/README.md)
+- [n8n Sandbox Service](docker/n8n-sandbox-service/README.md)
+- [Nagios](docker/nagios/README.md)
+- [Open WebUI](docker/open-webui/README.md)
+- [Outline](docker/outline/README.md)
+- [Plane](docker/plane/README.md)
+- [Pocket ID](docker/pocket-id/README.md)
+- [RabbitMQ](docker/rabbitmq/README.md)
+- [Renovate CE](docker/renovate-ce/README.md)
+- [SearXNG](docker/searxng/README.md)
+- [Semaphore](docker/semaphore/README.md)
+- [Semaphore MCP](docker/semaphore-mcp/README.md)
+- [Traefik](docker/traefik/README.md)
 
 ## Repository structure
 
@@ -38,7 +38,7 @@ Please take a closer look at the detailed instructions for the individual image:
 ├── .devcontainer/   Dev Container configuration for this repository
 ├── .github/         GitHub Actions workflows, CODEOWNERS, Renovate config
 ├── .mise/           mise hooks (e.g. postinstall)
-├── contexts/        One directory per Docker image, each a self-contained build context
+├── docker/          One directory per Docker image, each a self-contained build context
 │   ├── arcane/
 │   ├── docker-ubuntu-ansible/
 │   ├── hoppscotch/
@@ -64,7 +64,7 @@ Please take a closer look at the detailed instructions for the individual image:
 └── package.json     Node.js tooling for repo-wide linting (commitlint, Prettier)
 ```
 
-Each subdirectory under `contexts/` is an independent Docker build context containing at
+Each subdirectory under `docker/` is an independent Docker build context containing at
 least a `Dockerfile` and a `README.md` describing the image. New images are added by
 creating a new directory here.
 
@@ -113,7 +113,7 @@ pnpm prettier --write .
 
 ### Adding or changing a Docker image
 
-1. Create or edit the relevant directory under `contexts/<image>/`.
+1. Create or edit the relevant directory under `docker/<image>/`.
 2. Add/update a `README.md` in that directory describing the image, its build args,
    and usage.
 3. Open a pull request. CI only builds the Docker image(s) whose context changed
@@ -125,7 +125,7 @@ CI runs via [.github/workflows/ci.yml](.github/workflows/ci.yml) on pull request
 pushes to `main`:
 
 - **Lint Commit Messages** – validates commit messages on pull requests.
-- **Detect Changes** – determines which files/`contexts/*` directories changed to scope the
+- **Detect Changes** – determines which files/`docker/*` directories changed to scope the
   following jobs.
 - **Lint Prettier Files** – runs Prettier `--check` on changed formattable files.
 - **Build Docker Image** (one job per image, e.g. `n8n`) – builds the image for
