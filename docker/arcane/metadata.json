@@ -1,0 +1,16 @@
+{
+  "images": [
+    {
+      "name": "arcane-agent",
+      "file": "Dockerfile.agent",
+      "base": "ghcr.io/getarcaneapp/agent",
+      "description": "Customized Arcane agent image based on ghcr.io/getarcaneapp/agent"
+    },
+    {
+      "name": "arcane-manager",
+      "file": "Dockerfile.manager",
+      "base": "ghcr.io/getarcaneapp/manager",
+      "description": "Customized Arcane manager image based on ghcr.io/getarcaneapp/manager"
+    }
+  ]
+}

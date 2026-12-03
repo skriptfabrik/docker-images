@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "outline",
+      "file": "Dockerfile",
+      "base": "outlinewiki/outline",
+      "description": "Customized Outline image based on outlinewiki/outline"
+    }
+  ]
+}

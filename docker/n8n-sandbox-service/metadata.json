@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "name": "n8n-sandbox-service-api",
+      "file": "Dockerfile.api",
+      "base": "n8nio/n8n-sandbox-service-api",
+      "description": "Customized n8n Sandbox Service API image based on n8nio/n8n-sandbox-service-api"
+    },
+    {
+      "name": "n8n-sandbox-service-runner-dind",
+      "file": "Dockerfile.runner-dind",
+      "base": "n8nio/n8n-sandbox-service-runner-dind",
+      "description": "Customized n8n Sandbox Service runner (Docker-in-Docker) image based on n8nio/n8n-sandbox-service-runner-dind"
+    },
+    {
+      "name": "n8n-sandbox-service-sandbox",
+      "file": "Dockerfile.sandbox",
+      "base": "n8nio/n8n-sandbox-service-sandbox",
+      "description": "Customized n8n Sandbox Service sandbox image based on n8nio/n8n-sandbox-service-sandbox"
+    }
+  ]
+}

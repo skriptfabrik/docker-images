@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "kaneo",
+      "file": "Dockerfile",
+      "base": "ghcr.io/usekaneo/kaneo",
+      "description": "Customized Kaneo image based on ghcr.io/usekaneo/kaneo"
+    }
+  ]
+}

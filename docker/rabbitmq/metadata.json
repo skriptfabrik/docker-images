@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "rabbitmq",
+      "file": "Dockerfile",
+      "base": "rabbitmq",
+      "description": "Customized RabbitMQ (management) image based on rabbitmq"
+    }
+  ]
+}

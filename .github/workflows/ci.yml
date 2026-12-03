@@ -98,10 +98,12 @@ jobs:
             echo "::group::No build matrix generated"
             echo "::endgroup::"
           else
-            build_matrix_json=$(jq -c --argjson images "$(jq '.images' images.json)" --arg docker_contexts "$docker_contexts" -n '
-              ($docker_contexts | split("\n") | map(select(length > 0))) as $changed
-              | $images | map(select(.context as $c | $changed | index($c) != null))
-            ')
+            # Each context defines its images in docker/<context>/metadata.json.
+            build_matrix_json=$(for context in $docker_contexts; do
+              if [ -f "docker/$context/metadata.json" ]; then
+                jq -c --arg context "$context" '.images | map(. + {context: $context})' "docker/$context/metadata.json"
+              fi
+            done | jq -c -s 'add // []')
             echo "::group::Changed Docker contexts:"
             echo "$docker_contexts"
             echo "::endgroup::"
@@ -146,9 +148,15 @@ jobs:
       - name: Build Docker image
         uses: skriptfabrik/github-actions/build-docker-image@main
         with:
+          annotations: |
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/tree/main/docker/${{ matrix.context }}
           build-args: ${{ steps.build_args.outputs.args }}
           context: docker/${{ matrix.context }}
           file: ${{ matrix.file }}
+          labels: |
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/tree/main/docker/${{ matrix.context }}
           name: ${{ matrix.name }}
           push: false
 

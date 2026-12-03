@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "semaphore",
+      "file": "Dockerfile",
+      "base": "semaphoreui/semaphore",
+      "description": "Customized Semaphore UI image based on semaphoreui/semaphore"
+    }
+  ]
+}
