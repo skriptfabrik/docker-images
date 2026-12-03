@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "renovate-ce",
+      "file": "Dockerfile",
+      "base": "ghcr.io/mend/renovate-ce",
+      "description": "Customized Mend Renovate Community Edition image based on ghcr.io/mend/renovate-ce"
+    }
+  ]
+}

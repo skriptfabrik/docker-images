@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "n8n",
+      "file": "Dockerfile",
+      "base": "n8nio/n8n",
+      "description": "Customized n8n image based on n8nio/n8n"
+    }
+  ]
+}

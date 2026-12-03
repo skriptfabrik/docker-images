@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "nagios",
+      "file": "Dockerfile",
+      "base": "jasonrivers/nagios",
+      "description": "Customized Nagios image based on jasonrivers/nagios"
+    }
+  ]
+}

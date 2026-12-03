@@ -44,7 +44,7 @@ jobs:
           PREFIX: docker-images/
         run: |
           # We list all container packages of this repository from the registry instead of using
-          # images.json, so images that have been removed from the repository are cleaned up too.
+          # docker/*/metadata.json, so images that have been removed from the repository are cleaned up too.
           names_json=$(gh api --paginate \
             "/orgs/${{ github.repository_owner }}/packages?package_type=container&per_page=100" \
             --jq '.[].name' \

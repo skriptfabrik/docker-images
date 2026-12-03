@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "hoppscotch",
+      "file": "Dockerfile",
+      "base": "hoppscotch/hoppscotch",
+      "description": "Customized Hoppscotch image based on hoppscotch/hoppscotch"
+    }
+  ]
+}

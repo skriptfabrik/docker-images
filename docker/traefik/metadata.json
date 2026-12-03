@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "traefik",
+      "file": "Dockerfile",
+      "base": "traefik",
+      "description": "Customized Traefik image based on traefik"
+    }
+  ]
+}

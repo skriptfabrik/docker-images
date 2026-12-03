@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "n8n-runners",
+      "file": "Dockerfile",
+      "base": "n8nio/runners",
+      "description": "Customized n8n task runners image based on n8nio/runners"
+    }
+  ]
+}

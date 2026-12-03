@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "infisical",
+      "file": "Dockerfile",
+      "base": "infisical/infisical",
+      "description": "Customized Infisical image based on infisical/infisical"
+    }
+  ]
+}

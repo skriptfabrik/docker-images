@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "semaphore-mcp",
+      "file": "Dockerfile",
+      "base": "ghcr.io/cloin/semaphore-mcp",
+      "description": "Customized Semaphore MCP server image based on ghcr.io/cloin/semaphore-mcp"
+    }
+  ]
+}

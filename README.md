@@ -65,8 +65,8 @@ Please take a closer look at the detailed instructions for the individual image:
 ```
 
 Each subdirectory under `docker/` is an independent Docker build context containing at
-least a `Dockerfile` and a `README.md` describing the image. New images are added by
-creating a new directory here.
+least a `Dockerfile`, a `README.md` describing the image, and a `metadata.json` that
+defines the images built from it. New images are added by creating a new directory here.
 
 ## Getting started
 
@@ -114,9 +114,30 @@ pnpm prettier --write .
 ### Adding or changing a Docker image
 
 1. Create or edit the relevant directory under `docker/<image>/`.
-2. Add/update a `README.md` in that directory describing the image, its build args,
+2. Add/update an entry under `images` in `docker/<image>/metadata.json` for each image
+   built from the context:
+
+   ```json
+   {
+     "images": [
+       {
+         "name": "n8n",
+         "file": "Dockerfile",
+         "base": "n8nio/n8n",
+         "description": "Customized n8n image based on n8nio/n8n"
+       }
+     ]
+   }
+   ```
+
+   - `name` – package name below `ghcr.io/skriptfabrik/docker-images/`
+   - `file` – Dockerfile within the context
+   - `base` – upstream image in the `FROM` line, its tag becomes the image version
+   - `description` – shown on the package page in the GitHub Container Registry
+
+3. Add/update a `README.md` in that directory describing the image, its build args,
    and usage.
-3. Open a pull request. CI only builds the Docker image(s) whose context changed
+4. Open a pull request. CI only builds the Docker image(s) whose context changed
    (see [Continuous Integration](#continuous-integration) below).
 
 ## Continuous Integration
@@ -140,7 +161,7 @@ image's base image/packages) are kept up to date automatically via
 
 [.github/workflows/cleanup.yml](.github/workflows/cleanup.yml) runs every Monday and removes
 old images from the GitHub Container Registry for every `docker-images/*` package, including
-images that are no longer listed in [images.json](images.json):
+images that are no longer defined in any `docker/*/metadata.json`:
 
 - **Untagged images** older than one day are deleted, except for platform and attestation
   manifests that belong to a kept multi-arch image. The grace period protects images that

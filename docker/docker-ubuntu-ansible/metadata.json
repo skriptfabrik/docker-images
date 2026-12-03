@@ -1,0 +1,16 @@
+{
+  "images": [
+    {
+      "name": "docker-ubuntu2404-ansible",
+      "file": "Dockerfile.ubuntu2404",
+      "base": "geerlingguy/docker-ubuntu2404-ansible",
+      "description": "Customized Ubuntu 24.04 Ansible test target image based on geerlingguy/docker-ubuntu2404-ansible"
+    },
+    {
+      "name": "docker-ubuntu2604-ansible",
+      "file": "Dockerfile.ubuntu2604",
+      "base": "geerlingguy/docker-ubuntu2604-ansible",
+      "description": "Customized Ubuntu 26.04 Ansible test target image based on geerlingguy/docker-ubuntu2604-ansible"
+    }
+  ]
+}

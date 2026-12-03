@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "open-webui",
+      "file": "Dockerfile",
+      "base": "ghcr.io/open-webui/open-webui",
+      "description": "Customized Open WebUI image based on ghcr.io/open-webui/open-webui"
+    }
+  ]
+}

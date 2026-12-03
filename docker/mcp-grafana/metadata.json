@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "mcp-grafana",
+      "file": "Dockerfile",
+      "base": "grafana/mcp-grafana",
+      "description": "Customized Grafana MCP server image based on grafana/mcp-grafana"
+    }
+  ]
+}

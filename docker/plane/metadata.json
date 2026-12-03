@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "name": "plane-aio",
+      "file": "Dockerfile.aio",
+      "base": "makeplane/plane-aio-community",
+      "description": "Customized Plane all-in-one image based on makeplane/plane-aio-community"
+    },
+    {
+      "name": "plane-backend",
+      "file": "Dockerfile.backend",
+      "base": "makeplane/plane-backend",
+      "description": "Customized Plane backend image based on makeplane/plane-backend"
+    },
+    {
+      "name": "plane-live",
+      "file": "Dockerfile.live",
+      "base": "makeplane/plane-live",
+      "description": "Customized Plane live server image based on makeplane/plane-live"
+    }
+  ]
+}

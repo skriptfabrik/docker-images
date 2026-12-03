@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "mcp-auth-proxy",
+      "file": "Dockerfile",
+      "base": "ghcr.io/sigbit/mcp-auth-proxy",
+      "description": "Customized MCP Auth Proxy image based on ghcr.io/sigbit/mcp-auth-proxy"
+    }
+  ]
+}

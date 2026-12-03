@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "searxng",
+      "file": "Dockerfile",
+      "base": "searxng/searxng",
+      "description": "Customized SearXNG image based on searxng/searxng"
+    }
+  ]
+}
