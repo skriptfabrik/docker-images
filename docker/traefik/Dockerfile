@@ -2,7 +2,7 @@
 FROM traefik:v3.8.0
 
 # renovate: datasource=github-tags depName=maxlerebourg/crowdsec-bouncer-traefik-plugin
-ARG CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.2
+ARG CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.3
 
 ADD https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin.git#${CROWDSEC_BOUNCER_PLUGIN_VERSION} \
     /plugins-local/src/github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
