@@ -9,6 +9,7 @@
     ":semanticPrefixChore",
     ":semanticCommitScopeDisabled"
   ],
+  "commitMessageSuffix": "(#389)",
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
   "enabledManagers": [
