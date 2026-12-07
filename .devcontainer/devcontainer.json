@@ -18,24 +18,44 @@
     "vscode": {
       "extensions": [
         "anthropic.claude-code",
+        "dprint.dprint",
         "editorconfig.editorconfig",
-        "esbenp.prettier-vscode",
         "github.copilot",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
         "tamasfe.even-better-toml"
-      ]
+      ],
+      "settings": {
+        "[json]": {
+          "editor.defaultFormatter": "dprint.dprint"
+        },
+        "[jsonc]": {
+          "editor.defaultFormatter": "dprint.dprint"
+        },
+        "[markdown]": {
+          "editor.defaultFormatter": "dprint.dprint"
+        },
+        "[toml]": {
+          "editor.defaultFormatter": "dprint.dprint"
+        },
+        "[yaml]": {
+          "editor.defaultFormatter": "dprint.dprint"
+        },
+        "json.schemaDownload.trustedDomains": {
+          "https://dprint.dev/": true
+        }
+      }
     }
   },
   "mounts": [
     {
-      "source": "vscode-cache-mise",
-      "target": "/home/vscode/.cache/mise",
+      "source": "vscode-cache-dprint",
+      "target": "/home/vscode/.cache/dprint",
       "type": "volume"
     },
     {
-      "source": "vscode-cache-pnpm",
-      "target": "/home/vscode/.cache/pnpm",
+      "source": "vscode-cache-mise",
+      "target": "/home/vscode/.cache/mise",
       "type": "volume"
     },
     {
@@ -52,20 +72,11 @@
       "source": "vscode-local-share-mise",
       "target": "/home/vscode/.local/share/mise",
       "type": "volume"
-    },
-    {
-      "source": "vscode-local-share-pnpm",
-      "target": "/home/vscode/.local/share/pnpm",
-      "type": "volume"
     }
   ],
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
     "MISE_TRUSTED_CONFIG_PATHS": "${containerWorkspaceFolder}"
-  },
-  "remoteEnv": {
-    "MISE_EXPERIMENTAL": "true",
-    "MISE_LOCKFILE": "true"
   },
   "onCreateCommand": ".devcontainer/hooks/on-create.sh",
   "postCreateCommand": ".devcontainer/hooks/post-create.sh"

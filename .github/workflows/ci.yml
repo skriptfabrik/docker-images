@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  commitlint:
-    name: Lint Commit Messages
+  commits:
+    name: Check Commit Messages
     if: ${{ github.actor != 'renovate[bot]' && github.actor != 'skriptfabrik-renovate[bot]' }}
     runs-on: ubuntu-latest
     permissions:
@@ -25,17 +25,42 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: Setup mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          cache: true
+          install: false
 
-      - name: Lint commit messages
-        run: |
-          pnpm commitlint \
-            --from ${{ github.event.pull_request.head.sha }}~${{ github.event.pull_request.commits }} \
-            --to ${{ github.event.pull_request.head.sha }}
-          echo "Commit messages linting passed"
+      - name: Check commit messages
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
+        run: mise run check:commits ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+
+  dprint:
+    name: Check File Formatting
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install_args: dprint
+
+      - name: Restore dprint plugin cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/dprint
+          key: ${{ runner.os }}-dprint-V1-${{ hashFiles('dprint.json') }}
+          restore-keys: ${{ runner.os }}-dprint-V1-
+
+      - name: Check file formatting
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
+        run: mise run check:format
 
   diff:
     name: Diff Changes
@@ -45,7 +70,6 @@ jobs:
     outputs:
       build-matrix-json: ${{ steps.diff.outputs.build-matrix-json }}
       docker-files: ${{ steps.diff.outputs.docker-files }}
-      prettier-files: ${{ steps.diff.outputs.prettier-files }}
 
     steps:
       - name: Checkout code
@@ -66,16 +90,6 @@ jobs:
           else
             echo "::group::Changed files:"
             echo "$changed_files"
-            echo "::endgroup::"
-          fi
-          # We detect changes in files that should be checked with Prettier (JavaScript, TypeScript, JSON, Markdown, YAML).
-          prettier_files=$(echo "$changed_files" | grep -E '\.(c?js|mjs|json|md|ya?ml)$' || true)
-          if [ -z "$prettier_files" ]; then
-            echo "::group::No changes in files to check with Prettier detected"
-            echo "::endgroup::"
-          else
-            echo "::group::Changed files to check with Prettier:"
-            echo "$prettier_files"
             echo "::endgroup::"
           fi
           # We detect changes in Dockerfiles, which should be checked with Hadolint.
@@ -121,7 +135,6 @@ jobs:
           # We output the results to be used in the next jobs.
           echo "build-matrix-json=$build_matrix_json" >> $GITHUB_OUTPUT
           echo "docker-files=$(echo "$docker_files" | xargs | tr -d '\n')" >> $GITHUB_OUTPUT
-          echo "prettier-files=$(echo "$prettier_files" | xargs | tr -d '\n')" >> $GITHUB_OUTPUT
 
   build:
     name: Build Docker Image (${{ matrix.name }})
@@ -183,23 +196,3 @@ jobs:
         uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
         with:
           dockerfile: ${{ needs.diff.outputs.docker-files }}
-
-  prettier:
-    name: Lint Prettier Files
-    needs: diff
-    if: ${{ needs.diff.outputs.prettier-files != '' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          cache: true
-
-      - name: Lint files with Prettier
-        run: pnpm prettier --check $(echo "${{ needs.diff.outputs.prettier-files }}" | xargs)

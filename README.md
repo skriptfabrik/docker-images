@@ -37,7 +37,7 @@ Please take a closer look at the detailed instructions for the individual image:
 .
 ├── .devcontainer/   Dev Container configuration for this repository
 ├── .github/         GitHub Actions workflows, CODEOWNERS, Renovate config
-├── .mise/           mise hooks (e.g. postinstall)
+├── .mise/           Commit message rules (commits.json)
 ├── docker/          One directory per Docker image, each a self-contained build context
 │   ├── arcane/
 │   ├── docker-ubuntu-ansible/
@@ -60,8 +60,8 @@ Please take a closer look at the detailed instructions for the individual image:
 │   ├── semaphore/
 │   ├── semaphore-mcp/
 │   ├── traefik/
-├── mise.toml        Tool versions and tasks (managed via mise)
-└── package.json     Node.js tooling for repo-wide linting (commitlint, Prettier)
+├── dprint.json      Formatting rules (dprint)
+└── mise.toml        Tool versions and tasks (managed via mise)
 ```
 
 Each subdirectory under `docker/` is an independent Docker build context containing at
@@ -70,45 +70,51 @@ defines the images built from it. New images are added by creating a new directo
 
 ## Getting started
 
-This repository uses [mise](https://mise.jdx.dev/) to manage tool versions (Node.js, pnpm)
-and [devcontainers](https://containers.dev/) for a ready-to-use development environment.
+This repository uses [mise](https://mise.jdx.dev/) to manage tool versions (dprint, gh, hadolint,
+jq) and [devcontainers](https://containers.dev/) for a ready-to-use development environment.
 
 ### Using the Dev Container
 
 Open the repository in VS Code and reopen it in the Dev Container
 (`Dev Containers: Reopen in Container`). This automatically installs mise, the pinned
-tool versions, and the Node.js dependencies via the `postCreateCommand` hook.
+tool versions via the `postCreateCommand` hook.
 
 ### Manual setup
 
 ```sh
 mise install
-mise run install
 ```
 
-This installs Node.js and pnpm at the pinned versions and installs the npm dependencies
-used for linting (`commitlint`, `prettier`).
+This installs all tools at the pinned versions as standalone binaries, no Node.js required.
 
 ## Development workflow
 
 ### Commit messages
 
 Commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/)
-specification (enforced by `commitlint`, see [.commitlintrc.mjs](.commitlintrc.mjs)) and are
-linted on every pull request.
+specification with the types of
+[`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional),
+start the subject lowercase, keep the header and body lines within 100 characters and reference an
+issue (e.g. `(#123)`). The `check:commits` task checks this on every pull request; merge commits,
+commits by bots, `fixup!`/`squash!`/`amend!` and revert/reapply commits are skipped, as in
+commitlint. The task is loaded from
+[skriptfabrik/shared-mise-tasks](https://github.com/skriptfabrik/shared-mise-tasks) (see there for
+the rules and options) and configured in [.mise/commits.json](.mise/commits.json).
 
 ```sh
-pnpm commitlint --from <base-sha> --to <head-sha>
+mise run check:commits                   # defaults to origin/main..HEAD
+mise run check:commits <base>..<head>
 ```
 
 ### Formatting
 
-Repository files (`*.js`, `*.json`, `*.md`, `*.yml`, …) are formatted with
-[Prettier](https://prettier.io/).
+Repository files (`*.json`, `*.md`, `*.toml`, `*.yml`) are formatted with
+[dprint](https://dprint.dev/), see [dprint.json](dprint.json).
 
 ```sh
-pnpm prettier --check .
-pnpm prettier --write .
+mise run format        # dprint fmt
+mise run check:format  # dprint check
+mise run check         # check:format and the commit message checks above
 ```
 
 ### Adding or changing a Docker image
@@ -145,15 +151,15 @@ pnpm prettier --write .
 CI runs via [.github/workflows/ci.yml](.github/workflows/ci.yml) on pull requests and on
 pushes to `main`:
 
-- **Lint Commit Messages** – validates commit messages on pull requests.
+- **Check Commit Messages** – runs `mise run check:commits` on the commits of a pull request.
 - **Detect Changes** – determines which files/`docker/*` directories changed to scope the
   following jobs.
-- **Lint Prettier Files** – runs Prettier `--check` on changed formattable files.
+- **Check File Formatting** – runs `mise run check:format` on the repository.
 - **Build Docker Image** (one job per image, e.g. `n8n`) – builds the image for
   the changed context, tags it based on the upstream base image version and the commit
   SHA, and pushes it to the GitHub Container Registry (`ghcr.io`) on pushes to `main`.
 
-Dependencies (GitHub Actions, devcontainer features, npm packages, and each Docker
+Dependencies (GitHub Actions, devcontainer features, mise tools, dprint plugins, and each Docker
 image's base image/packages) are kept up to date automatically via
 [Renovate](.github/renovate.json).
 
@@ -173,4 +179,4 @@ images that are no longer defined in any `docker/*/metadata.json`:
 
 - Ownership of specific paths is defined in [.github/CODEOWNERS](.github/CODEOWNERS).
 - Please open a pull request against `main`
-- CI must pass (commit lint, Prettier, and the Docker build for any changed image) before merging.
+- CI must pass (commit message checks, formatting, and the Docker build for any changed image) before merging.
