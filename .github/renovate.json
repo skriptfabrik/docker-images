@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended",
     "customManagers:dockerfileVersions",
+    "github>skriptfabrik/shared-mise-tasks",
     ":disableRateLimiting",
     ":gitSignOff",
     ":semanticCommits",
@@ -16,8 +17,7 @@
     "devcontainer",
     "dockerfile",
     "github-actions",
-    "mise",
-    "npm"
+    "mise"
   ],
   "customManagers": [
     {
@@ -28,6 +28,15 @@
         "//\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*\"version\":\\s*\"(?<currentValue>[^\"]+)\""
       ],
       "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "description": "dprint plugins referenced as npm packages",
+      "managerFilePatterns": ["/^dprint\\.json$/"],
+      "matchStrings": [
+        "\"npm:(?<depName>(?:@[^/\"]+/)?[^@\"]+)@(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "npm"
     }
   ],
   "hostRules": [
@@ -76,6 +85,13 @@
       "schedule": ["* 0-3 * * *"]
     },
     {
+      "description": "dprint plugins are updated on Sundays",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["dprint.json"],
+      "addLabels": ["dprint"],
+      "schedule": ["* * * * 0"]
+    },
+    {
       "description": "GitHub Actions are updated on Sundays",
       "matchManagers": ["github-actions"],
       "addLabels": ["github_actions"],
@@ -86,13 +102,6 @@
       "matchManagers": ["mise"],
       "addLabels": ["mise"],
       "schedule": ["* * * * 0"]
-    },
-    {
-      "description": "JavaScript dependencies are updated on Mondays once released for a day",
-      "matchManagers": ["npm"],
-      "addLabels": ["javascript"],
-      "minimumReleaseAge": "1 day",
-      "schedule": ["* * * * 1"]
     },
     {
       "description": "Lock file maintenance runs early on Mondays without a release age",
@@ -132,13 +141,6 @@
         "maxlerebourg/crowdsec-bouncer-traefik-plugin"
       ],
       "groupName": "traefik"
-    },
-    {
-      "description": "Commitlint npm dependencies are grouped under 'commitlint'",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["@commitlint/*"],
-      "minimumReleaseAge": "1 day",
-      "groupName": "commitlint"
     }
   ]
 }
