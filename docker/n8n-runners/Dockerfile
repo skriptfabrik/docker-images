@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:1.2.0 AS fileenv
 
-FROM n8nio/runners:3.5.3
+FROM n8nio/runners:3.5.4
 
 COPY --from=fileenv /usr/local/bin/fileenv /usr/local/bin/fileenv
 
