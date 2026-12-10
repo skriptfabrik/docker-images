@@ -1,13 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/refs/heads/main/schemas/devContainer.base.schema.json",
   "name": "docker-images",
-  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu-24.04",
+  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu26.04",
+  "runArgs": ["--name", "docker-images"],
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:4": {
       "moby": false,
       // renovate: datasource=github-tags depName=docker/cli
-      "version": "29.10.1",
-      "dockerDashComposeVersion": "v2"
+      "version": "29.10.1"
     },
     "ghcr.io/devcontainers-extra/features/mise:1": {
       // renovate: datasource=github-releases depName=jdx/mise
