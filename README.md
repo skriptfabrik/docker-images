@@ -10,6 +10,7 @@ This is a mono repository with many different customized Docker images.
 Please take a closer look at the detailed instructions for the individual image:
 
 - [Arcane](docker/arcane/README.md)
+- [Atlantis](docker/atlantis/README.md)
 - [Docker Ubuntu Ansible](docker/docker-ubuntu-ansible/README.md)
 - [Hoppscotch](docker/hoppscotch/README.md)
 - [Infisical](docker/infisical/README.md)
@@ -40,6 +41,7 @@ Please take a closer look at the detailed instructions for the individual image:
 ├── .mise/           Commit message rules (commits.json)
 ├── docker/          One directory per Docker image, each a self-contained build context
 │   ├── arcane/
+│   ├── atlantis/
 │   ├── docker-ubuntu-ansible/
 │   ├── hoppscotch/
 │   ├── infisical/

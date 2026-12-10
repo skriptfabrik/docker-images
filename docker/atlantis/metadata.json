@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "atlantis",
+      "file": "Dockerfile",
+      "base": "ghcr.io/runatlantis/atlantis",
+      "description": "Customized Atlantis image based on ghcr.io/runatlantis/atlantis"
+    }
+  ]
+}
