@@ -23,7 +23,6 @@ Please take a closer look at the detailed instructions for the individual image:
 - [Open WebUI](docker/open-webui/README.md)
 - [Outline](docker/outline/README.md)
 - [Plane](docker/plane/README.md)
-- [Pocket ID](docker/pocket-id/README.md)
 - [RabbitMQ](docker/rabbitmq/README.md)
 - [Renovate CE](docker/renovate-ce/README.md)
 - [SearXNG](docker/searxng/README.md)
@@ -53,7 +52,6 @@ Please take a closer look at the detailed instructions for the individual image:
 │   ├── open-webui/
 │   ├── outline/
 │   ├── plane/
-│   ├── pocket-id/
 │   ├── rabbitmq/
 │   ├── renovate-ce/
 │   ├── searxng/
