@@ -1,4 +1,4 @@
-FROM ghcr.io/skriptfabrik/fileenv:1.2.0 AS fileenv
+FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
 FROM infisical/infisical:v0.167.26
 

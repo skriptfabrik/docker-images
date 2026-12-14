@@ -1,4 +1,4 @@
-FROM ghcr.io/skriptfabrik/fileenv:1.2.0 AS fileenv
+FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
 FROM grafana/mcp-grafana:2.8.0
 
