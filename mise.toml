@@ -7,7 +7,7 @@ experimental = true
 
 [tools]
 dprint = "0.67.1"
-gh = "2.106.1"
+gh = "2.107.0"
 hadolint = "2.16.1"
 jq = "1.8.2"
 
