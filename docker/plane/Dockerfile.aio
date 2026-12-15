@@ -1,11 +1,13 @@
-FROM ghcr.io/skriptfabrik/fileenv:1.2.0 AS fileenv
+FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
 FROM makeplane/plane-aio-community:v1.5.1
 
+ENV AMQP_URL_TEMPLATE="amqp://\${RABBITMQ_USER:urlencode}:\${RABBITMQ_PASSWORD:urlencode}@\${RABBITMQ_HOST:-localhost}:\${RABBITMQ_PORT:-5672}/\${RABBITMQ_VHOST:urlencode}" \
+    DATABASE_URL_TEMPLATE="postgresql://\${DATABASE_USER:urlencode}:\${DATABASE_PASSWORD:urlencode}@\${DATABASE_HOST:-localhost}:\${DATABASE_PORT:-5432}/\${DATABASE_NAME}" \
+    REDIS_URL_TEMPLATE="redis://\${REDIS_USER:urlencode:-}:\${REDIS_PASSWORD:urlencode:-}@\${REDIS_HOST}:\${REDIS_PORT:-6379}"
+
 COPY --from=fileenv /usr/local/bin/fileenv /usr/local/bin/fileenv
 
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-
-ENTRYPOINT ["/usr/local/bin/fileenv", "/usr/local/bin/docker-entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/fileenv"]
 
 CMD ["/app/start.sh"]

@@ -27,30 +27,56 @@ what CI uses to derive the published image tags for each image separately (see t
 - **[`fileenv`](https://github.com/skriptfabrik/fileenv) entrypoint wrapper** – the
   `fileenv` binary is copied in from the
   [`ghcr.io/skriptfabrik/fileenv`](https://github.com/skriptfabrik/fileenv) image and set
-  as the first `ENTRYPOINT` argument, invoking
-  [docker-entrypoint.sh](docker-entrypoint.sh) (see below) with the original startup
-  command passed through as `CMD`. Before invoking `docker-entrypoint.sh`, `fileenv`
-  resolves any `<VAR>_FILE` environment variable into its corresponding `<VAR>` variable
-  by reading the referenced file's contents (and unsets the `_FILE` variable afterwards)
-  — this lets secrets (e.g. database credentials, the `SECRET_KEY`,
-  `LIVE_SERVER_SECRET_KEY`) be supplied via mounted files or Docker/Swarm secrets instead
-  of plain environment variables, without requiring any change in Plane itself.
+  as `ENTRYPOINT` (in `plane-live` as the first step in front of the upstream
+  `docker-entrypoint.sh`, kept so its `node` fallback for non-command arguments still
+  applies), with the original startup command kept as `CMD`. Before starting the
+  application, `fileenv` resolves any `<VAR>_FILE` environment variable into its
+  corresponding `<VAR>` variable by reading the referenced file's contents (and unsets the
+  `_FILE` variable afterwards) — this lets secrets (e.g. database credentials, the
+  `SECRET_KEY`, `LIVE_SERVER_SECRET_KEY`) be supplied via mounted files or Docker/Swarm
+  secrets instead of plain environment variables, without requiring any change in Plane
+  itself. If a referenced file cannot be read, `fileenv` aborts and the container does not
+  start.
 
-- **[docker-entrypoint.sh](docker-entrypoint.sh) connection URL builder** – shared by all
-  three images, runs after `fileenv` and before the original startup command (`CMD`), and
-  assembles `AMQP_URL`, `DATABASE_URL`, and `REDIS_URL` from their individual component
-  variables when the combined URL isn't already set:
-  - `AMQP_URL` from `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `RABBITMQ_VHOST` (required), and
-    optionally `RABBITMQ_HOST` (default `localhost`) and `RABBITMQ_PORT` (default `5672`).
-  - `DATABASE_URL` from `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_NAME` (required),
-    and optionally `DATABASE_HOST` (default `localhost`) and `DATABASE_PORT` (default
-    `5432`).
-  - `REDIS_URL` from optionally `REDIS_USER`/`REDIS_PASSWORD`, `REDIS_HOST` (default
-    `localhost`), and `REDIS_PORT` (default `6379`).
+- **Connection URL templates** – the images set default `*_TEMPLATE` values that
+  `fileenv` expands into the connection URLs after resolving the `_FILE` variables
+  (`plane-aio` and `plane-backend` all three, `plane-live` only `REDIS_URL_TEMPLATE`):
 
-This lets each connection's credentials be supplied as separate variables (e.g. via
-`_FILE`-suffixed secrets resolved by `fileenv` above) instead of having to construct the
-full connection URL by hand. If a `*_URL` variable is already set, it is left untouched. Note: components are not URL-encoded; if a username/password/vhost contains reserved characters, set the full `*_URL` instead (or percent-encode the component values).
+  ```text
+  AMQP_URL_TEMPLATE=amqp://${RABBITMQ_USER:urlencode}:${RABBITMQ_PASSWORD:urlencode}@${RABBITMQ_HOST:-localhost}:${RABBITMQ_PORT:-5672}/${RABBITMQ_VHOST:urlencode}
+  DATABASE_URL_TEMPLATE=postgresql://${DATABASE_USER:urlencode}:${DATABASE_PASSWORD:urlencode}@${DATABASE_HOST:-localhost}:${DATABASE_PORT:-5432}/${DATABASE_NAME}
+  REDIS_URL_TEMPLATE=redis://${REDIS_USER:urlencode:-}:${REDIS_PASSWORD:urlencode:-}@${REDIS_HOST}:${REDIS_PORT:-6379}
+  ```
+
+  - `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, and `RABBITMQ_VHOST` are required;
+    `RABBITMQ_HOST` defaults to `localhost` and `RABBITMQ_PORT` to `5672`.
+  - `DATABASE_USER`, `DATABASE_PASSWORD`, and `DATABASE_NAME` are required;
+    `DATABASE_HOST` defaults to `localhost` and `DATABASE_PORT` to `5432`.
+  - `REDIS_HOST` is required; `REDIS_USER` and `REDIS_PASSWORD` are optional and
+    `REDIS_PORT` defaults to `6379`.
+
+  User names, passwords, and the vhost are URL-encoded, so they may contain characters
+  such as `@`, `:`, `/`, or `%` (e.g. the vhost `/` becomes `%2F`). This lets each
+  connection's credentials be supplied as separate variables (e.g. the passwords via
+  `DATABASE_PASSWORD_FILE` and `RABBITMQ_PASSWORD_FILE`) instead of having to construct
+  the full connection URLs by hand. If one of the required variables is missing,
+  `fileenv` aborts and the container does not start.
+
+  **Breaking change:** the templates always take precedence over `AMQP_URL`,
+  `DATABASE_URL`, and `REDIS_URL`. Unlike the former `docker-entrypoint.sh`, a `*_URL`
+  supplied on its own is no longer kept, and the required variables above must be set. To
+  keep supplying a complete connection URL, pass it through the template by setting the
+  corresponding `_TEMPLATE` variable to the variable itself (in Compose files `$${...}`):
+
+  ```yaml
+  environment:
+    DATABASE_URL: postgresql://plane:secret@postgres:5432/plane
+    DATABASE_URL_TEMPLATE: $${DATABASE_URL}
+  ```
+
+  Any other template works as well, e.g.
+  `postgresql://plane:${DATABASE_PASSWORD:urlencode}@postgres:5432/plane`.
+  See the [fileenv template syntax](https://github.com/skriptfabrik/fileenv#templates).
 
 ## Usage
 
@@ -119,13 +145,13 @@ docker run -it --rm \
   ghcr.io/skriptfabrik/docker-images/plane-live:latest
 ```
 
-The `plane-live` image only uses the `docker-entrypoint.sh` `REDIS_URL` defaulting
-described above (it has no database/AMQP connections of its own); `AMQP_URL`/
-`DATABASE_URL` are only relevant to `plane-aio` and `plane-backend`.
+The `plane-live` image only sets the `REDIS_URL` template described above (it has no
+database/AMQP connections of its own); `AMQP_URL`/`DATABASE_URL` are only relevant to
+`plane-aio` and `plane-backend`.
 
 Refer to the
 [official Plane self-hosting documentation](https://developers.plane.so/self-hosting/overview)
 for environment variables and general configuration — these images do not change Plane's
-runtime behavior beyond the connection URL defaults and `fileenv`-based secret resolution
+runtime behavior beyond the `fileenv`-based secret resolution and connection URL templates
 described above. Any environment variable Plane supports can alternatively be supplied as
 `<VAR>_FILE` to have it resolved from a file at startup.
