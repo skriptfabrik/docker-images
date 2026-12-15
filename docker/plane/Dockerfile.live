@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM makeplane/plane-live:v1.5.1
+FROM makeplane/plane-live:v1.5.2
 
 ENV REDIS_URL_TEMPLATE="redis://\${REDIS_USER:urlencode:-}:\${REDIS_PASSWORD:urlencode:-}@\${REDIS_HOST}:\${REDIS_PORT:-6379}"
 
