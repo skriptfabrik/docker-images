@@ -13,7 +13,7 @@ RUN set -e \
     --no-scripts \
     libreoffice-common
 
-FROM n8nio/n8n:3.6.4
+FROM n8nio/n8n:3.7.0
 
 # Copy libreoffice-common from builder stage
 COPY --from=builder /pkgroot/ /
