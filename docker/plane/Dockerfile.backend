@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM makeplane/plane-backend:v1.5.1
+FROM makeplane/plane-backend:v1.5.2
 
 ENV AMQP_URL_TEMPLATE="amqp://\${RABBITMQ_USER:urlencode}:\${RABBITMQ_PASSWORD:urlencode}@\${RABBITMQ_HOST:-localhost}:\${RABBITMQ_PORT:-5672}/\${RABBITMQ_VHOST:urlencode}" \
     DATABASE_URL_TEMPLATE="postgresql://\${DATABASE_USER:urlencode}:\${DATABASE_PASSWORD:urlencode}@\${DATABASE_HOST:-localhost}:\${DATABASE_PORT:-5432}/\${DATABASE_NAME}" \
