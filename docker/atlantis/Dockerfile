@@ -1,4 +1,4 @@
-FROM ghcr.io/skriptfabrik/fileenv:1.2.0 AS fileenv
+FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
 FROM ghcr.io/runatlantis/atlantis:v0.50.0
 
