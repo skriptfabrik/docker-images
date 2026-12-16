@@ -22,7 +22,6 @@ Please take a closer look at the detailed instructions for the individual image:
 - [n8n Sandbox Service](docker/n8n-sandbox-service/README.md)
 - [Nagios](docker/nagios/README.md)
 - [Open WebUI](docker/open-webui/README.md)
-- [Outline](docker/outline/README.md)
 - [Plane](docker/plane/README.md)
 - [RabbitMQ](docker/rabbitmq/README.md)
 - [Renovate CE](docker/renovate-ce/README.md)
@@ -52,7 +51,6 @@ Please take a closer look at the detailed instructions for the individual image:
 │   ├── n8n-sandbox-service/
 │   ├── nagios/
 │   ├── open-webui/
-│   ├── outline/
 │   ├── plane/
 │   ├── rabbitmq/
 │   ├── renovate-ce/
