@@ -16,7 +16,7 @@ description = "Check commit messages and file formatting"
 run = [{ task = "check:commits" }, { task = "check:format" }]
 
 [tasks."check:commits"]
-file = "git::https://github.com/skriptfabrik/shared-mise-tasks.git//check/commits?ref=eb43c1e4f64fa87147e924bc0ab0a2355e88cc27" # v1.1.0
+file = "git::https://github.com/skriptfabrik/shared-mise-tasks.git//check/commits?ref=68a53a2b2e7fe9b72bb65233602501fde9b799e9" # v1.1.1
 
 [tasks."check:format"]
 description = "Check file formatting"
