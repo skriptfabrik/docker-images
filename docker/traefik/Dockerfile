@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM traefik:v3.8.2
+FROM traefik:v3.8.3
 
 # renovate: datasource=github-tags depName=maxlerebourg/crowdsec-bouncer-traefik-plugin
 ARG CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.4
