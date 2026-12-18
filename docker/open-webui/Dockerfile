@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM ghcr.io/open-webui/open-webui:v0.14.2
+FROM ghcr.io/open-webui/open-webui:v0.14.3
 
 COPY --from=fileenv /usr/local/bin/fileenv /usr/local/bin/fileenv
 
