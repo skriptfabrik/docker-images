@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM grafana/mcp-grafana:2.8.0
+FROM grafana/mcp-grafana:2.10.0
 
 ENV FILEENV_EXCLUDE="GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE"
 
