@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM infisical/infisical:v0.167.29
+FROM infisical/infisical:v0.167.31
 
 ENV DB_CONNECTION_URI_TEMPLATE="postgres://\${DB_USER:urlencode}:\${DB_PASSWORD:urlencode}@\${DB_HOST:-localhost}:\${DB_PORT:-5432}/\${DB_NAME}" \
     REDIS_URL_TEMPLATE="redis://\${REDIS_USER:urlencode:-}:\${REDIS_PASSWORD:urlencode:-}@\${REDIS_HOST:-localhost}:\${REDIS_PORT:-6379}"
