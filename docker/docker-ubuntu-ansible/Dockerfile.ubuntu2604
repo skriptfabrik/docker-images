@@ -1,4 +1,4 @@
-FROM geerlingguy/docker-ubuntu2604-ansible:latest@sha256:c19147b326a2ac7ef53c48da97354cee5fc705d396e038595a653fc46c238b6a
+FROM geerlingguy/docker-ubuntu2604-ansible:latest@sha256:375176d8ed6c35ee460317ef331f16c3071814c38f55047c2507afec56d7172d
 
 # Add the official Docker APT repository
 ADD --chmod=644 https://download.docker.com/linux/ubuntu/gpg /etc/apt/keyrings/docker.asc
