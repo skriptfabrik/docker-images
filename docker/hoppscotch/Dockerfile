@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM hoppscotch/hoppscotch:2026.11.1
+FROM hoppscotch/hoppscotch:2026.12.0
 
 ENV DATABASE_URL_TEMPLATE="postgresql://\${DATABASE_USER:urlencode}:\${DATABASE_PASSWORD:urlencode}@\${DATABASE_HOST:-localhost}:\${DATABASE_PORT:-5432}/\${DATABASE_NAME}"
 
