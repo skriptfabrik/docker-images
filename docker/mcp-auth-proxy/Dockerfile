@@ -1,6 +1,6 @@
 FROM ghcr.io/skriptfabrik/fileenv:2.0.0 AS fileenv
 
-FROM ghcr.io/sigbit/mcp-auth-proxy:v2.11.3
+FROM ghcr.io/sigbit/mcp-auth-proxy:v2.12.0
 
 COPY --from=fileenv /usr/local/bin/fileenv /usr/local/bin/fileenv
 
